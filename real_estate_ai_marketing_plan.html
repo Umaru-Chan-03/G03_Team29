@@ -1,0 +1,303 @@
+
+<style>
+  .section { margin-bottom: 2rem; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 12px; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+  .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .phase-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; flex-shrink: 0; }
+  .phase-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .phase-sub { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 10px 38px; }
+  .task-list { margin: 0 0 0 38px; padding: 0; list-style: none; }
+  .task-list li { font-size: 13px; color: var(--color-text-secondary); padding: 3px 0; display: flex; align-items: flex-start; gap: 6px; }
+  .task-list li::before { content: "—"; color: var(--color-border-secondary); flex-shrink: 0; margin-top: 1px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+  .badge-purple { background: #EEEDFE; color: #3C3489; }
+  .badge-teal { background: #E1F5EE; color: #085041; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-coral { background: #FAECE7; color: #4A1B0C; }
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  @media (prefers-color-scheme: dark) {
+    .badge-purple { background: #3C3489; color: #CECBF6; }
+    .badge-teal { background: #085041; color: #9FE1CB; }
+    .badge-amber { background: #633806; color: #FAC775; }
+    .badge-coral { background: #4A1B0C; color: #F5C4B3; }
+    .badge-blue { background: #0C447C; color: #B5D4F4; }
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .stack-card { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px; }
+  .stack-label { font-size: 11px; color: var(--color-text-tertiary); font-weight: 500; margin-bottom: 4px; }
+  .stack-val { font-size: 13px; color: var(--color-text-primary); font-weight: 500; }
+  .stack-detail { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.5rem 0; }
+  .timeline { display: flex; gap: 0; }
+  .tl-item { flex: 1; text-align: center; position: relative; }
+  .tl-item:not(:last-child)::after { content: ""; position: absolute; top: 13px; right: 0; width: 100%; height: 1px; background: var(--color-border-tertiary); z-index: 0; transform: translateX(50%); }
+  .tl-dot { width: 26px; height: 26px; border-radius: 50%; margin: 0 auto 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; position: relative; z-index: 1; }
+  .tl-label { font-size: 11px; color: var(--color-text-secondary); }
+  .tl-week { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+  .module-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .module-row:last-child { border-bottom: none; }
+  .module-icon { width: 32px; height: 32px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+  .module-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .module-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .send-btn { background: transparent; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 6px 12px; font-size: 12px; color: var(--color-text-secondary); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; }
+  .send-btn:hover { background: var(--color-background-secondary); }
+</style>
+
+<h2 class="sr-only">Kế hoạch triển khai dự án AI Marketing BĐS Đa Kênh</h2>
+
+<div style="padding: 1.5rem 0 0;">
+
+  <div class="section">
+    <p class="section-title">Tổng quan hệ thống</p>
+    <div class="card">
+      <div style="font-size: 18px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px;">AI Tạo & Tối Ưu Nội Dung Marketing BĐS Đa Kênh</div>
+      <div style="font-size: 13px; color: var(--color-text-secondary); margin-bottom: 14px;">Hệ thống web/app deployed, đăng nhập & phân quyền, UI/UX hoàn chỉnh — không phải demo hay prototype.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+        <span class="badge badge-purple">LLM Content Engine</span>
+        <span class="badge badge-teal">Vision Analysis</span>
+        <span class="badge badge-amber">SEO Optimizer</span>
+        <span class="badge badge-coral">A/B Testing</span>
+        <span class="badge badge-blue">Multi-channel Output</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Kiến trúc kỹ thuật</p>
+    <div class="grid-2">
+      <div class="card">
+        <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px;">Frontend (Next.js 14 App Router)</div>
+        <div class="grid-2" style="gap: 8px;">
+          <div class="stack-card"><div class="stack-label">UI Framework</div><div class="stack-val">Next.js 14</div><div class="stack-detail">App Router + RSC</div></div>
+          <div class="stack-card"><div class="stack-label">Auth</div><div class="stack-val">NextAuth.js</div><div class="stack-detail">Google / email, phân quyền</div></div>
+          <div class="stack-card"><div class="stack-label">Styling</div><div class="stack-val">Tailwind CSS</div><div class="stack-detail">+ shadcn/ui components</div></div>
+          <div class="stack-card"><div class="stack-label">State</div><div class="stack-val">Zustand</div><div class="stack-detail">+ React Query cache</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px;">Backend (FastAPI)</div>
+        <div class="grid-2" style="gap: 8px;">
+          <div class="stack-card"><div class="stack-label">API Server</div><div class="stack-val">FastAPI</div><div class="stack-detail">Async, OpenAPI docs</div></div>
+          <div class="stack-card"><div class="stack-label">AI Gateway</div><div class="stack-val">LangChain / LiteLLM</div><div class="stack-detail">Claude + GPT-4o routing</div></div>
+          <div class="stack-card"><div class="stack-label">Database</div><div class="stack-val">PostgreSQL</div><div class="stack-detail">+ Redis (queue/cache)</div></div>
+          <div class="stack-card"><div class="stack-label">Storage</div><div class="stack-val">AWS S3 / R2</div><div class="stack-detail">Ảnh dự án, file output</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Các module chức năng chính</p>
+    <div class="card">
+      <div class="module-row">
+        <div class="module-icon" style="background: #EEEDFE;"><i class="ti ti-eye" style="color:#3C3489; font-size:16px;" aria-hidden="true"></i></div>
+        <div>
+          <div class="module-name">Vision Analyzer</div>
+          <div class="module-desc">Upload ảnh dự án → Claude Vision / GPT-4o Vision mô tả tự động: view, nội thất, tiện ích, ánh sáng. Output là JSON structured dùng để feed vào content engine.</div>
+        </div>
+      </div>
+      <div class="module-row">
+        <div class="module-icon" style="background: #E1F5EE;"><i class="ti ti-writing" style="color:#085041; font-size:16px;" aria-hidden="true"></i></div>
+        <div>
+          <div class="module-name">Content Engine (Multi-format)</div>
+          <div class="module-desc">Từ thông tin căn + ảnh analysis → sinh đồng thời: mô tả căn hộ, bài Facebook/Instagram/Zalo/LinkedIn, kịch bản video tour, email nurturing sequence, nội dung landing page. System prompt giữ nhất quán brand voice.</div>
+        </div>
+      </div>
+      <div class="module-row">
+        <div class="module-icon" style="background: #FAEEDA;"><i class="ti ti-users" style="color:#633806; font-size:16px;" aria-hidden="true"></i></div>
+        <div>
+          <div class="module-name">Persona Personalizer</div>
+          <div class="module-desc">Cùng một căn → sinh nội dung khác nhau cho 3 phân khúc: gia đình trẻ (nhấn an toàn, trường học, tiện ích), nhà đầu tư (ROI, thanh khoản, tăng giá), người nước ngoài (pháp lý, lifestyle, tiếng Anh).</div>
+        </div>
+      </div>
+      <div class="module-row">
+        <div class="module-icon" style="background: #E6F1FB;"><i class="ti ti-chart-bar" style="color:#0C447C; font-size:16px;" aria-hidden="true"></i></div>
+        <div>
+          <div class="module-name">SEO Optimizer</div>
+          <div class="module-desc">Tích hợp keyword research (DataForSEO API hoặc scraped SERPs), tối ưu meta title/description/H-tags, structured data (schema.org RealEstateListing), internal linking suggestions cho landing page.</div>
+        </div>
+      </div>
+      <div class="module-row">
+        <div class="module-icon" style="background: #FAECE7;"><i class="ti ti-test-pipe" style="color:#4A1B0C; font-size:16px;" aria-hidden="true"></i></div>
+        <div>
+          <div class="module-name">A/B Test Manager</div>
+          <div class="module-desc">Sinh 2–3 biến thể headline/CTA khác nhau, track click/conversion qua UTM, tự động chọn winner sau N ngày. Dashboard so sánh performance.</div>
+        </div>
+      </div>
+      <div class="module-row" style="border-bottom:none;">
+        <div class="module-icon" style="background: #EAF3DE;"><i class="ti ti-shield-check" style="color:#27500A; font-size:16px;" aria-hidden="true"></i></div>
+        <div>
+          <div class="module-name">Brand Guardian</div>
+          <div class="module-desc">Mỗi output qua một validation prompt: kiểm tra giọng điệu, từ cấm, tuân thủ pháp lý BĐS Việt Nam (không cam kết lợi nhuận, không sai thông tin diện tích). Flag & yêu cầu edit trước khi publish.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Phân quyền người dùng</p>
+    <div class="grid-3">
+      <div class="card" style="border-left: 3px solid #7F77DD;">
+        <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px;"><span class="badge badge-purple">Admin</span></div>
+        <ul style="margin: 0; padding: 0 0 0 14px; font-size: 12px; color: var(--color-text-secondary);">
+          <li>Quản lý user & team</li>
+          <li>Cấu hình brand guidelines</li>
+          <li>Xem toàn bộ analytics</li>
+          <li>Quản lý API keys & billing</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left: 3px solid #1D9E75;">
+        <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px;"><span class="badge badge-teal">Marketer</span></div>
+        <ul style="margin: 0; padding: 0 0 0 14px; font-size: 12px; color: var(--color-text-secondary);">
+          <li>Tạo & edit nội dung</li>
+          <li>Chạy A/B test</li>
+          <li>Export content pack</li>
+          <li>Xem analytics dự án</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left: 3px solid #EF9F27;">
+        <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px;"><span class="badge badge-amber">Reviewer</span></div>
+        <ul style="margin: 0; padding: 0 0 0 14px; font-size: 12px; color: var(--color-text-secondary);">
+          <li>Xem & approve nội dung</li>
+          <li>Comment, yêu cầu chỉnh</li>
+          <li>Không tạo mới</li>
+          <li>Không thấy config</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Roadmap triển khai (8 tuần)</p>
+    <div class="card" style="padding: 1.25rem;">
+      <div class="timeline" style="margin-bottom: 1.5rem;">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#EEEDFE; color:#3C3489;">1–2</div>
+          <div class="tl-week">W1–2</div>
+          <div class="tl-label">Foundation</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#E1F5EE; color:#085041;">3–4</div>
+          <div class="tl-week">W3–4</div>
+          <div class="tl-label">AI Core</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#FAEEDA; color:#633806;">5–6</div>
+          <div class="tl-week">W5–6</div>
+          <div class="tl-label">Features</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#FAECE7; color:#993C1D;">7–8</div>
+          <div class="tl-week">W7–8</div>
+          <div class="tl-label">Launch</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 8px;">W1–2 · Foundation</div>
+          <ul class="task-list">
+            <li>Setup Next.js + FastAPI monorepo, CI/CD (GitHub Actions)</li>
+            <li>Auth: NextAuth với Google OAuth + email/password, JWT session</li>
+            <li>DB schema: users, projects, apartments, content_items, ab_tests</li>
+            <li>Deploy staging lên Vercel (FE) + Railway/Render (BE)</li>
+            <li>UI shell: sidebar nav, layout components, design system</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 8px;">W3–4 · AI Core</div>
+          <ul class="task-list">
+            <li>Vision pipeline: upload ảnh → S3 → GPT-4o Vision → JSON description store</li>
+            <li>Content engine: prompt templates theo từng format (social, email, video script...)</li>
+            <li>Persona system: 3 segment prompts, UI chọn persona khi generate</li>
+            <li>Brand voice config: admin nhập guidelines → inject vào system prompt</li>
+            <li>Content editor UI: rich text, copy button, regenerate, lịch sử version</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 8px;">W5–6 · Features</div>
+          <ul class="task-list">
+            <li>SEO module: keyword input → optimize meta + H-tags + schema.org output</li>
+            <li>A/B test: sinh variants, unique UTM links, tracking pixel / webhook</li>
+            <li>Brand Guardian: validation prompt pipeline, flag UI, approve/reject flow</li>
+            <li>Export: PDF / DOCX content pack, CSV cho bulk social scheduling</li>
+            <li>Analytics dashboard: content count, A/B winner, model usage & cost</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 8px;">W7–8 · Launch</div>
+          <ul class="task-list">
+            <li>Production deploy: custom domain, SSL, env secrets quản lý đúng cách</li>
+            <li>Load test: k6 script, đảm bảo async queue cho jobs AI nặng</li>
+            <li>User management UI: invite member, set role, deactivate, audit log</li>
+            <li>Onboarding flow: wizard nhập brand profile, upload logo, sample project</li>
+            <li>Bug fix + demo video + documentation URL</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Luồng dữ liệu chính</p>
+    <div class="card" style="padding: 1rem 1.25rem;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+          <span style="background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 4px 10px; color: var(--color-text-primary);">Nhập thông tin căn</span>
+          <i class="ti ti-arrow-right" style="color: var(--color-text-tertiary);" aria-hidden="true"></i>
+          <span style="background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 4px 10px; color: var(--color-text-primary);">Upload ảnh → Vision API</span>
+          <i class="ti ti-arrow-right" style="color: var(--color-text-tertiary);" aria-hidden="true"></i>
+          <span style="background: #EEEDFE; border-radius: var(--border-radius-md); padding: 4px 10px; color: #3C3489; border: 0.5px solid #AFA9EC;">Chọn persona + format</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; padding-left: 20px;">
+          <i class="ti ti-arrow-down" style="color: var(--color-text-tertiary);" aria-hidden="true"></i>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; flex-wrap: wrap;">
+          <span style="background: #E1F5EE; border-radius: var(--border-radius-md); padding: 4px 10px; color: #085041; border: 0.5px solid #5DCAA5;">LLM Content Engine</span>
+          <i class="ti ti-arrow-right" style="color: var(--color-text-tertiary);" aria-hidden="true"></i>
+          <span style="background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 4px 10px; color: var(--color-text-primary);">Brand Guardian validate</span>
+          <i class="ti ti-arrow-right" style="color: var(--color-text-tertiary);" aria-hidden="true"></i>
+          <span style="background: #FAEEDA; border-radius: var(--border-radius-md); padding: 4px 10px; color: #633806; border: 0.5px solid #EF9F27;">Review / Approve</span>
+          <i class="ti ti-arrow-right" style="color: var(--color-text-tertiary);" aria-hidden="true"></i>
+          <span style="background: #E6F1FB; border-radius: var(--border-radius-md); padding: 4px 10px; color: #0C447C; border: 0.5px solid #85B7EB;">Export / Publish</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">Deployment & yêu cầu tối thiểu</p>
+    <div class="grid-4">
+      <div class="stack-card">
+        <div class="stack-label"><i class="ti ti-world" style="font-size:12px; margin-right:3px;" aria-hidden="true"></i>Frontend</div>
+        <div class="stack-val">Vercel</div>
+        <div class="stack-detail">Free tier, custom domain, auto-deploy từ main branch</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-label"><i class="ti ti-server" style="font-size:12px; margin-right:3px;" aria-hidden="true"></i>Backend</div>
+        <div class="stack-val">Railway / Fly.io</div>
+        <div class="stack-detail">FastAPI container, PostgreSQL managed add-on</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-label"><i class="ti ti-database" style="font-size:12px; margin-right:3px;" aria-hidden="true"></i>DB & Cache</div>
+        <div class="stack-val">Supabase + Upstash</div>
+        <div class="stack-detail">PostgreSQL + Redis, free tier đủ cho MVP</div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-label"><i class="ti ti-photo" style="font-size:12px; margin-right:3px;" aria-hidden="true"></i>Media</div>
+        <div class="stack-val">Cloudflare R2</div>
+        <div class="stack-detail">S3-compatible, rẻ hơn AWS cho ảnh BĐS</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 1rem;">
+    <button class="send-btn" onclick="sendPrompt('Hãy viết chi tiết hơn về cách thiết kế prompt system cho Content Engine và Brand Guardian để giữ nhất quán brand voice BĐS')">Thiết kế prompt system ↗</button>
+    <button class="send-btn" onclick="sendPrompt('Hãy thiết kế database schema chi tiết cho hệ thống này: users, projects, apartments, content_items, ab_tests')">DB schema chi tiết ↗</button>
+    <button class="send-btn" onclick="sendPrompt('Hãy viết FastAPI boilerplate cho AI content generation endpoint với async queue và streaming response')">FastAPI boilerplate ↗</button>
+    <button class="send-btn" onclick="sendPrompt('Hãy thiết kế UI/UX flow cho màn hình tạo nội dung: từ nhập thông tin căn đến chọn persona, chọn format, và xem kết quả')">UI/UX flow tạo nội dung ↗</button>
+  </div>
+
+</div>
